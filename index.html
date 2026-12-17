@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- projekt portfolio: nie indeksuj -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>A7 V2 Pro — kinowy showroom 3D (fan concept)</title>
+<meta name="description" content="Fan concept kinowej strony produktu dla myszki MCHOSE A7 V2 Pro: przewijana scena 3D w jasnym studiu, rozłożony model i przybliżanie części. Niezależny projekt fana, nie oficjalna strona MCHOSE.">
+<meta name="theme-color" content="#f3f6f2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A7 V2 Pro — kinowy showroom 3D (fan concept)">
+<meta property="og:description" content="Przewijana scena 3D, model myszy od zera i rozłożone wnętrze. Niezależny fan concept, nie oficjalna strona MCHOSE.">
+<meta property="og:url" content="https://trojanowsky.github.io/mchose-a7-fan-concept/">
+<meta property="og:image" content="https://trojanowsky.github.io/mchose-a7-fan-concept/og.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="420">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f3f6f2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231f9e6c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=63">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<noscript><style>#loader{display:none}</style></noscript>
+</head>
+<body class="flat">
+<a class="skip" href="#forma">Przejdź do treści</a>
+
+<p class="concept"><strong>Fan concept.</strong> <span class="c-desk">Niezależny projekt fana, to nie jest oficjalna strona MCHOSE. Model 3D wykonany od zera.</span><span class="c-mob">Nieoficjalny fan concept.</span> <button class="linkish" data-open="tpl-oprojekcie">O projekcie</button></p>
+
+<header class="top">
+  <a class="brand" href="#start" aria-label="A7 V2 Pro — początek strony"><span class="wm">A7<i>/</i>V2<i>/</i>PRO</span></a>
+  <div class="top-actions">
+    <button class="pill" id="a11y-btn" aria-expanded="false" aria-controls="a11y-panel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Dostępność</span>
+    </button>
+    <button class="pill" data-open="tpl-spec"><span>Specyfikacja</span><b class="pill-ico" aria-hidden="true">≡</b></button>
+    <a class="pill pill-gold" href="#kontakt">Kontakt</a>
+  </div>
+</header>
+
+<div class="a11y-panel" id="a11y-panel" hidden>
+  <p class="a11y-title">Ustawienia dostępności</p>
+  <button class="a11y-opt" data-a11y="large" aria-pressed="false">Większy tekst</button>
+  <button class="a11y-opt" data-a11y="hc" aria-pressed="false">Wysoki kontrast</button>
+  <button class="a11y-opt" data-a11y="flat" aria-pressed="false">Wersja bez 3D i animacji</button>
+  <button class="a11y-link" data-open="tpl-deklaracja">Deklaracja dostępności</button>
+</div>
+
+<canvas id="scene3d" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+<div class="bars" aria-hidden="true"><i></i><i></i></div>
+<div class="prog" aria-hidden="true"><i></i></div>
+<div class="hotspots" id="hotspots" aria-hidden="true"></div>
+
+<nav class="rooms" id="rooms" aria-label="Rozdziały">
+  <ol>
+    <li><a href="#start"><span>Intro</span></a></li>
+    <li><a href="#forma"><span>Forma</span></a></li>
+    <li><a href="#przyciski"><span>Kliknięcie</span></a></li>
+    <li><a href="#wnetrze"><span>Wnętrze</span></a></li>
+    <li><a href="#sensor"><span>Sensor</span></a></li>
+    <li><a href="#lacznosc"><span>Łączność</span></a></li>
+    <li><a href="#kolory"><span>Kolory</span></a></li>
+    <li><a href="#kontakt"><span>Napisy końcowe</span></a></li>
+  </ol>
+</nav>
+
+<div id="loader" role="status" aria-live="polite">
+  <div class="loader-inner">
+    <p class="loader-wm">A7<i>/</i>V2<i>/</i>PRO</p>
+    <div class="loader-bar"><i></i></div>
+    <p class="loader-t">Kalibracja sceny<span class="ld-dots"></span></p>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="scene scene-hero" id="start" data-key="start" aria-labelledby="t-hero">
+  <div class="stick">
+    <div class="panel panel-clear hero">
+      <p class="kicker"><span>MCHOSE A7 V2 PRO</span><i></i><span>Fan concept kinowej strony produktu</span></p>
+      <h1 id="t-hero"><span>Lekkość,</span> <span class="g">którą widać</span> <span>w świetle.</span></h1>
+      <p class="lead">Bezprzewodowa mysz 59 g o symetrycznym kształcie. Osiem scen w jasnym studiu.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#forma">Zacznij seans</a>
+        <button class="btn btn-line" data-open="tpl-spec">Specyfikacja</button>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>Waga</dt><dd>59 g</dd></div>
+        <div><dt>Sensor</dt><dd>26 000 DPI</dd></div>
+        <div><dt>Przewodowo</dt><dd>8000 Hz</dd></div>
+        <div><dt>Akumulator</dt><dd>do 130 h</dd></div>
+      </dl>
+      <p class="scroll-hint" aria-hidden="true"><i></i>Przewiń</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="forma" data-key="forma" aria-labelledby="t-forma">
+  <div class="stick">
+    <div class="panel ch" data-n="01">
+      <p class="ch-label"><span>01</span><i></i>Forma</p>
+      <h2 id="t-forma">Bezpieczny<br>kształt.</h2>
+      <p class="ch-text">Symetryczna, lita skorupa. Zero dziur, zero kompromisów.</p>
+      <button class="ch-link" data-open="tpl-forma">Kształt i powłoka<b>+</b></button>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="przyciski" data-key="przyciski" aria-labelledby="t-btn">
+  <div class="stick">
+    <div class="panel ch" data-n="02">
+      <p class="ch-label"><span>02</span><i></i>Kliknięcie</p>
+      <h2 id="t-btn">Precyzja<br>pod palcem.</h2>
+      <p class="ch-text">Omron pod palcem, złoty enkoder pod rolką.</p>
+      <button class="ch-link" data-open="tpl-przyciski">Szczegóły<b>+</b></button>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="wnetrze" data-key="wnetrze" aria-labelledby="t-in">
+  <div class="stick">
+    <div class="panel ch" data-n="03">
+      <p class="ch-label"><span>03</span><i></i>Wnętrze</p>
+      <h2 id="t-in">Rozłożona<br>w powietrzu.</h2>
+      <p class="ch-text">Do 130 godzin na jednym ładowaniu (deklaracja producenta).</p>
+      <button class="insp-go" type="button"><i aria-hidden="true"></i>Przybliż części<b aria-hidden="true">→</b></button>
+      <p class="fine">Układ wnętrza według rozbiórki TechPowerUp i rysunku producenta; ścieżki i drobne elementy poglądowe.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="sensor" data-key="sensor" aria-labelledby="t-sen">
+  <div class="stick">
+    <div class="panel ch" data-n="04">
+      <p class="ch-label"><span>04</span><i></i>Sensor</p>
+      <h2 id="t-sen">Oko, które<br>nie mruga.</h2>
+      <p class="ch-text">Optyczny PixArt, lekko przed środkiem myszy.</p>
+      <button class="ch-link" data-open="tpl-sensor">Sensor i warianty<b>+</b></button>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="lacznosc" data-key="lacznosc" aria-labelledby="t-con">
+  <div class="stick">
+    <div class="panel ch" data-n="05">
+      <p class="ch-label"><span>05</span><i></i>Łączność</p>
+      <h2 id="t-con">Trzy<br>tryby.</h2>
+      <p class="ch-text">8000 Hz po kablu. Bezprzewodowo 1000 Hz z odbiornikiem z zestawu, 8K z osobnym.</p>
+      <button class="ch-link" data-open="tpl-spec">Pełna specyfikacja<b>+</b></button>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="kolory" data-key="kolory" aria-labelledby="t-col">
+  <div class="stick">
+    <div class="panel ch" data-n="06">
+      <p class="ch-label"><span>06</span><i></i>Kolory</p>
+      <h2 id="t-col">Wybierz<br>odcień.</h2>
+      <div class="swatches" role="radiogroup" aria-label="Kolor myszy">
+        <button class="sw on" role="radio" aria-checked="true" data-col="black" style="--c:#141518"><i></i><span>Czarny</span></button>
+        <button class="sw" role="radio" aria-checked="false" data-col="white" style="--c:#eceeea"><i></i><span>Biały</span></button>
+        <button class="sw" role="radio" aria-checked="false" data-col="red" style="--c:#a3263f"><i></i><span>Rose Red</span></button>
+      </div>
+      <button class="grip-t on" type="button" aria-pressed="true"><i></i><span>Gripy z zestawu</span></button>
+      <p class="fine">Odcienie na scenie są przybliżone. Rose Red bywa w sprzedaży nazywany Berry Red.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene scene-last" id="kontakt" data-key="kontakt" aria-labelledby="t-kon">
+  <div class="stick">
+    <div class="panel panel-wide endcard">
+      <p class="ch-label"><span>07</span><i></i>Napisy końcowe</p>
+      <h2 id="t-kon">Twój produkt<br>w takim seansie?</h2>
+      <p>Fan concept i pokaz warsztatu: scena Three.js, model myszy od zera, światło i postprodukcja liczone w przeglądarce. Zajrzyj na GitHuba po więcej projektów.</p>
+      <div class="f-end gh-row"><a class="btn btn-gold" href="https://github.com/trojanowsky" target="_blank" rel="noopener">Profil na GitHubie ↗</a><span class="f-note">Kod i inne projekty autora.</span></div>
+      <footer class="foot">
+        <span>MCHOSE i A7 są znakami ich właściciela. Projekt niezależny, bez związku z producentem. <button class="linkish" data-open="tpl-zrodla">Źródła danych</button></span>
+        <span><button class="linkish" data-open="tpl-oprojekcie">O projekcie</button> · <button class="linkish" data-open="tpl-deklaracja">Dostępność</button> · <button class="linkish" data-open="tpl-polityka">Prywatność</button></span>
+      </footer>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="insp" class="insp" role="dialog" aria-label="Przybliżenie części" hidden>
+  <div class="insp-touch" aria-hidden="true"></div>
+  <div class="insp-ret" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="insp-card">
+    <div class="insp-top"><span class="insp-n">01 / 07</span><button class="insp-x" type="button" aria-label="Zamknij przybliżenie">Zamknij ✕</button></div>
+    <p class="insp-l"></p>
+    <p class="insp-v" aria-live="polite"></p>
+    <p class="insp-t"></p>
+    <div class="insp-nav"><button class="insp-prev" type="button" aria-label="Poprzednia część">←</button><div class="insp-dots"></div><button class="insp-next" type="button" aria-label="Następna część">→</button></div>
+    <p class="insp-hint">Przeciągnij, aby obrócić · kółko lub szczypnięcie, aby przybliżyć · Esc, aby wrócić</p>
+  </div>
+</div>
+
+<dialog id="modal" aria-labelledby="modal-title">
+  <button class="modal-x" data-close aria-label="Zamknij">×</button>
+  <div class="modal-body" id="modal-body"></div>
+</dialog>
+
+<!-- ===================== OKNA ===================== -->
+<template id="tpl-spec">
+  <p class="role">Specyfikacja</p>
+  <h2 id="modal-title">MCHOSE A7 V2 Pro</h2>
+  <dl class="doc">
+    <dt>Wymiary</dt><dd>125,84 × 63,24 × 39,78 mm</dd>
+    <dt>Waga</dt><dd>59 g ±2 g</dd>
+    <dt>Kształt</dt><dd>symetryczny, garb na środku, 2 przyciski boczne po lewej</dd>
+    <dt>Skorupa</dt><dd>lita, wzmacniany poliwęglan, matowa powłoka Super Glide</dd>
+    <dt>Sensor</dt><dd>PixArt PAW3395, 200–26 000 DPI, 650 IPS, 50 G</dd>
+    <dt>Częstotliwość raportowania</dt><dd>przewodowo do 8000 Hz; 2,4 GHz: 1000 Hz z odbiornikiem z zestawu, 8000 Hz z odbiornikiem kupowanym osobno</dd>
+    <dt>Łączność</dt><dd>2,4 GHz, Bluetooth, USB-C</dd>
+    <dt>Przełączniki</dt><dd>Omron D2FC-F-7N; enkoder TTC Gold (24 kroki)</dd>
+    <dt>Przyciski</dt><dd>6 (LPM, PPM, rolka, 2 boczne, DPI na spodzie)</dd>
+    <dt>Akumulator</dt><dd>500 mAh, do 130 h (deklaracja producenta)</dd>
+    <dt>Ślizgacze</dt><dd>PTFE</dd>
+    <dt>Podświetlenie</dt><dd>brak RGB, dioda stanu</dd>
+    <dt>Premiera</dt><dd>15.09.2025 (Chiny), 249 CNY</dd>
+  </dl>
+  <p class="fine">Dane zebrane 16.12.2026 z tabeli producenta, sklepów i recenzji. <button class="linkish" data-open="tpl-zrodla">Źródła</button></p>
+</template>
+<template id="tpl-forma">
+  <p class="role">Forma</p>
+  <h2 id="modal-title">Kształt i powłoka</h2>
+  <p>Recenzenci porównują sylwetkę A7 V2 do „bezpiecznego” kształtu popularnych symetrycznych myszy: garb na środku, przód lekko rozchylony, talia o kilka milimetrów węższa. Boki są prawie płaskie, bez podparcia pod kciuk.</p>
+  <p>Powłoka Super Glide jest matowa i aksamitna w dotyku; PC-WELT zauważa, że łatwo zbiera odciski palców. W zestawie są taśmy antypoślizgowe (grip tape): komplet 6 wyciętych naklejek z czarnej taśmy w drobne romby: 2 na przyciski główne, 2 na boki, pasek w poprzek grzbietu za garbem i półksiężyc na dole tyłu. Kształt i układ według zdjęć egzemplarza; przełącznik w rozdziale „Kolory” zdejmuje je i nakleja.</p>
+  <p class="fine">Model na scenie odtwarza proporcje z wymiarów producenta; detale (szczeliny, krawędzie spodu) są interpretacją, nie skanem.</p>
+</template>
+<template id="tpl-przyciski">
+  <p class="role">Kliknięcie</p>
+  <h2 id="modal-title">Przyciski, rolka, przełączniki</h2>
+  <dl class="doc">
+    <dt>Lewy i prawy</dt><dd>Omron D2FC-F-7N (mechaniczne)</dd>
+    <dt>Rolka</dt><dd>enkoder TTC Gold, 24 kroki, gumowa opona z poprzecznym bieżnikiem</dd>
+    <dt>Boczne</dt><dd>2, po lewej stronie; model przełączników nie jest potwierdzony w źródłach</dd>
+    <dt>DPI</dt><dd>na spodzie, 6 poziomów</dd>
+    <dt>Opóźnienie</dt><dd>debounce 0–20 ms, Motion Sync (w oprogramowaniu)</dd>
+  </dl>
+</template>
+<template id="tpl-sensor">
+  <p class="role">Sensor</p>
+  <h2 id="modal-title">PAW3395 i rodzina A7 V2</h2>
+  <p>Wszystkie warianty serii A7 V2 mają tę samą skorupę i wymiary. Różnią się sensorem, odbiornikiem i stacją dokującą:</p>
+  <dl class="doc">
+    <dt>A7 V2 Pro</dt><dd>PAW3395, 26 000 DPI, odbiornik 1K</dd>
+    <dt>A7 V2 Pro+</dt><dd>jak Pro + magnetyczna stacja ładująca</dd>
+    <dt>A7 V2 Ultra</dt><dd>PAW3950, 42 000 DPI, odbiornik 8K</dd>
+    <dt>A7 V2 Ultra+</dt><dd>jak Ultra + magnetyczna stacja ładująca</dd>
+  </dl>
+</template>
+<template id="tpl-lacznosc">
+  <p class="role">Wnętrze</p>
+  <h2 id="modal-title">Akumulator i zasilanie</h2>
+  <p>Akumulator 500 mAh. Producent podaje do 130 godzin pracy; PC-WELT zmierzył około tygodnia normalnego używania przy 1000 Hz. Ładowanie kablem USB-C (ok. 2 m, w zestawie).</p>
+</template>
+<template id="tpl-zrodla">
+  <p class="role">Źródła</p>
+  <h2 id="modal-title">Skąd są dane</h2>
+  <p>Stan na 16.12.2026. Gdy źródła się różniły (np. położenie przycisku DPI), przyjęta jest wersja z recenzji fizycznego egzemplarza.</p>
+  <div class="srcs">
+    <a class="pub-link" href="https://www.mchose.store/products/mchose-a7-v2-series-lightweight-all-round-wireless-gaming-mouse" target="_blank" rel="noopener">MCHOSE: seria A7 V2 ↗</a>
+    <a class="pub-link" href="https://www.pcwelt.de/article/3103356/mchose-a7-v2-pro-test.html" target="_blank" rel="noopener">PC-WELT: test A7 V2 Pro ↗</a>
+    <a class="pub-link" href="https://www.eloshapes.com/mouse/compare?p=mchose-a7-v2-pro" target="_blank" rel="noopener">EloShapes: wymiary i kształt ↗</a>
+    <a class="pub-link" href="https://www.techpowerup.com/review/mchose-a7-v2-ultra/2.html" target="_blank" rel="noopener">TechPowerUp: zawartość pudełka (gripy) ↗</a>
+    <a class="pub-link" href="https://www.techpowerup.com/review/mchose-a7-v2-ultra/4.html" target="_blank" rel="noopener">TechPowerUp: rozbiórka i wnętrze ↗</a>
+    <a class="pub-link" href="https://www.ldlc.com/en/product/PB00747345.html" target="_blank" rel="noopener">LDLC: karta produktu ↗</a>
+    <a class="pub-link" href="https://www.gadreview.com/review/mchose-a7-v2-pro-review-320534" target="_blank" rel="noopener">gadreview: recenzja ↗</a>
+    <a class="pub-link" href="https://xiaomitoday.com/mchose-expands-gaming-mouse-lineup-with-a7-v2-pro-and-ultra-models/" target="_blank" rel="noopener">xiaomitoday: premiera i ceny ↗</a>
+  </div>
+</template>
+<template id="tpl-oprojekcie">
+  <p class="role">O projekcie</p>
+  <h2 id="modal-title">Fan concept</h2>
+  <p>To niezależny projekt fana pokazujący, jak może wyglądać kinowa strona produktu. Nie jest to strona MCHOSE i nie powstała na ich zlecenie. Nie używam zdjęć, renderów ani logo producenta.</p>
+  <dl class="doc">
+    <dt>Scena</dt><dd>Three.js (WebGL 2): przewijanie steruje kamerą, pozą i rozłożeniem myszy</dd>
+    <dt>Model</dt><dd>parametryczny, liczony w przeglądarce z wymiarów producenta</dd>
+    <dt>Scena</dt><dd>prawdziwe wnętrze (zdjęcie sferyczne HDRI) rzutowane na podłogę, kamienny cokół z lewitacyjnym talerzem, mysz unosząca się i obracająca jak na wystawie</dd><dt>Światło</dt><dd>słońce z okna zgodne ze zdjęciem pokoju, światło talerza, kurz w promieniach, głębia ostrości, ziarno filmowe</dd>
+    <dt>Materiały</dt><dd>tekstury i HDRI z Poly Haven (CC0)</dd>
+    <dt>Dostępność</dt><dd>wersja bez 3D, większy tekst, wysoki kontrast, obsługa klawiaturą</dd>
+  </dl>
+  <p class="fine">Zasoby CC0: Poly Haven — Brown Photostudio 04 (HDRI, Sergej Majboroda): pokój, światło i odbicia. Cokół, talerz lewitacyjny i mysz zbudowane w kodzie.</p>
+</template>
+<template id="tpl-deklaracja">
+  <p class="role">Dostępność</p>
+  <h2 id="modal-title">Deklaracja dostępności</h2>
+  <p>Strona jest częściowo zgodna z WCAG 2.1 AA. Scena 3D ma charakter dekoracyjny; cała treść jest dostępna jako tekst, także w wersji bez 3D i animacji (menu „Dostępność”). Przy włączonym ograniczeniu ruchu w systemie kamera przeskakuje między ujęciami bez przejazdów.</p>
+  <p>Wersja z 16.12.2026. Uwagi o dostępności: przez formularz kontaktowy na końcu strony.</p>
+</template>
+<template id="tpl-polityka">
+  <p class="role">Prywatność</p>
+  <h2 id="modal-title">Prywatność</h2>
+  <p>Strona nie zbiera danych, nie ma formularzy i nie używa plików cookie. Ustawienia dostępności zapisują się w pamięci przeglądarki (localStorage). Czcionki i biblioteka 3D wczytują się z Google Fonts i jsDelivr, które widzą adres IP.</p>
+</template>
+
+<script>window.SITE_V = 63;</script>
+<script type="module" src="js/main.js?v=63"></script>
+</body>
+</html>
